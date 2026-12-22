@@ -105,6 +105,27 @@
     .cierre {
       margin-top: 8px;
     }
+    .herramienta-box {
+      margin: 24px 0 8px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+    }
+    .herramienta-box p {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .herramienta-box p:last-child { margin-bottom: 0; }
+    .herramienta-etiqueta {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
     .aviso {
       margin-top: 28px;
       padding-top: 16px;
@@ -161,6 +182,13 @@
     <p class="cierre">Abro este blog porque sé lo que es comer mal al volante y sentirte agotado. Si a mí me ha servido, quiero contártelo paso a paso.</p>
 
     <p class="cierre"><strong>Siguiente entrada:</strong> <a href="entrada-02/index.html">Lo primero que aprendí: el ABC de keto &rarr;</a></p>
+
+    <aside class="herramienta-box" aria-label="Herramientas gratuitas de Mundo Keto">
+      <p class="herramienta-etiqueta">Herramientas gratuitas</p>
+      <p><a href="./calculadora-macros/"><strong>Calculadora orientativa de macros cetogénicos &rarr;</strong></a></p>
+      <p><a href="./calculadora-agua-sal/"><strong>Calculadora orientativa de agua y sal al día &rarr;</strong></a></p>
+      <p>Calcula tus referencias orientativas en un minuto, sin registro y 100&nbsp;% en tu navegador.</p>
+    </aside>
 
     <p class="aviso">Esto es mi experiencia personal, no un consejo médico. Antes de cambiar tu alimentación o empezar a ayunar, consúltalo con tu médico.</p>
   </article>

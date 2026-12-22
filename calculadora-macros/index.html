@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de macros keto: tu reparto orientativo en un minuto · Mundo Keto</title>
+  <style>
+    :root {
+      --fondo: #f7f8f5;
+      --superficie: #ffffff;
+      --borde: #dfe5dc;
+      --texto: #1e2a22;
+      --texto-suave: #4f5e54;
+      --verde: #1f5c3a;
+      --verde-oscuro: #16442a;
+      --verde-suave: #eef5f0;
+      --verde-borde: #c7dfd0;
+      --aviso-fondo: #fff8eb;
+      --aviso-borde: #c98218;
+      --aviso-texto: #4a3008;
+      --error-fondo: #fdf2f0;
+      --error-borde: #b83b2a;
+      --error-texto: #6b1d13;
+      --grasa: #c48723;
+      --proteina: #1f5c3a;
+      --hidratos: #3b7a80;
+      --radio: 14px;
+      --sombra: 0 4px 18px rgba(24, 46, 32, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .contenedor {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .cabecera {
+      margin-bottom: 20px;
+    }
+
+    .volver-blog {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--verde);
+      text-decoration: none;
+    }
+
+    .volver-blog:hover {
+      text-decoration: underline;
+    }
+
+    .etiqueta-marca {
+      display: inline-block;
+      background-color: var(--verde-suave);
+      color: var(--verde);
+      border: 1px solid var(--verde-borde);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 4vw, 2.05rem);
+      line-height: 1.2;
+      color: var(--texto);
+      font-weight: 800;
+    }
+
+    .introduccion {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--texto-suave);
+    }
+
+    .aviso-medico {
+      background-color: var(--aviso-fondo);
+      border: 1px solid #efd6a7;
+      border-left: 5px solid var(--aviso-borde);
+      border-radius: var(--radio);
+      padding: 14px 16px;
+      margin: 18px 0;
+      color: var(--aviso-texto);
+      font-size: 0.96rem;
+    }
+
+    .aviso-medico strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      color: var(--aviso-texto);
+    }
+
+    .aviso-privacidad {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--verde-suave);
+      border: 1px solid var(--verde-borde);
+      border-radius: var(--radio);
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: var(--texto);
+    }
+
+    .aviso-privacidad svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--verde);
+    }
+
+    .tarjeta {
+      background-color: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 22px 20px;
+      margin-bottom: 22px;
+    }
+
+    .tarjeta h2 {
+      margin: 0 0 16px;
+      font-size: 1.28rem;
+      color: var(--texto);
+      line-height: 1.3;
+    }
+
+    .campo {
+      margin-bottom: 18px;
+    }
+
+    .fila-dos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label.etiqueta-campo,
+    legend.etiqueta-campo {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--texto);
+      margin-bottom: 6px;
+      padding: 0;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ayuda {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      margin-top: 5px;
+    }
+
+    .mensaje-error {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--error-texto);
+    }
+
+    .mensaje-error.visible {
+      display: block;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--texto);
+      background-color: #ffffff;
+      border: 1.5px solid #c7d1c3;
+      border-radius: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--verde);
+      box-shadow: 0 0 0 3px rgba(31, 92, 58, 0.16);
+    }
+
+    input.invalido,
+    select.invalido {
+      border-color: var(--error-borde);
+      background-color: #fffafa;
+    }
+
+    .opciones-botones {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .opciones-botones.tres {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .opcion-radio {
+      position: relative;
+    }
+
+    .opcion-radio input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .opcion-radio label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1.5px solid #c7d1c3;
+      border-radius: 10px;
+      background-color: #ffffff;
+      color: var(--texto);
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .opcion-radio input[type="radio"]:checked + label {
+      background-color: var(--verde);
+      border-color: var(--verde);
+      color: #ffffff;
+    }
+
+    .opcion-radio input[type="radio"]:focus-visible + label {
+      box-shadow: 0 0 0 3px rgba(31, 92, 58, 0.28);
+    }
+
+    .acciones-formulario {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .boton-principal {
+      flex: 1 1 240px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--verde);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .boton-principal:hover {
+      background-color: var(--verde-oscuro);
+    }
+
+    .boton-secundario {
+      flex: 0 1 auto;
+      min-height: 52px;
+      padding: 12px 18px;
+      border: 1.5px solid #c7d1c3;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .boton-secundario:hover {
+      background-color: #f3f6f1;
+    }
+
+    .bloqueo-menores {
+      display: none;
+      background-color: var(--error-fondo);
+      border: 1px solid #ecc4be;
+      border-left: 5px solid var(--error-borde);
+      border-radius: var(--radio);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      color: var(--error-texto);
+      font-size: 1rem;
+    }
+
+    .bloqueo-menores.visible {
+      display: block;
+    }
+
+    .bloqueo-menores strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .resultado-seccion {
+      display: none;
+    }
+
+    .resultado-seccion.visible {
+      display: block;
+    }
+
+    .calorias-destacado {
+      background-color: var(--verde-suave);
+      border: 1px solid var(--verde-borde);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .calorias-etiqueta {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--texto-suave);
+      margin-bottom: 4px;
+    }
+
+    .calorias-valor {
+      font-size: clamp(1.85rem, 5vw, 2.3rem);
+      font-weight: 800;
+      color: var(--verde);
+      line-height: 1.15;
+    }
+
+    .calorias-detalle {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      margin-top: 6px;
+    }
+
+    .nota-ajuste {
+      display: none;
+      background-color: #f4f7f2;
+      border: 1px solid #cfd9cb;
+      border-left: 4px solid var(--verde);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+      color: var(--texto);
+    }
+
+    .nota-ajuste.visible {
+      display: block;
+    }
+
+    .lista-macros {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tarjeta-macro {
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 14px 12px;
+      background-color: #fcfdfb;
+      text-align: center;
+    }
+
+    .macro-nombre {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      margin-bottom: 6px;
+    }
+
+    .macro-gramos {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--texto);
+      line-height: 1.2;
+    }
+
+    .macro-sub {
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+      margin-top: 4px;
+    }
+
+    .punto-color {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .color-grasa { background-color: var(--grasa); }
+    .color-proteina { background-color: var(--proteina); }
+    .color-hidratos { background-color: var(--hidratos); }
+
+    .bloque-barras {
+      margin-bottom: 18px;
+    }
+
+    .titulo-barras {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--texto);
+      margin-bottom: 8px;
+    }
+
+    .barra-apilada {
+      display: flex;
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: #e9eee6;
+      margin-bottom: 12px;
+    }
+
+    .segmento-barra {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .fila-barra {
+      margin-bottom: 10px;
+    }
+
+    .fila-barra-cabecera {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: var(--texto);
+    }
+
+    .pista-barra {
+      width: 100%;
+      height: 10px;
+      background-color: #e9eee6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .relleno-barra {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .frase-educativa {
+      font-weight: 700;
+      color: var(--texto);
+      background-color: #f4f7f2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 16px 0;
+      font-size: 0.96rem;
+    }
+
+    .que-significa {
+      margin: 0 0 16px;
+      font-size: 0.97rem;
+      color: var(--texto-suave);
+    }
+
+    .accion-24h {
+      background-color: var(--verde-suave);
+      border: 1px solid var(--verde-borde);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-top: 16px;
+    }
+
+    .accion-24h strong {
+      display: block;
+      color: var(--verde);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .accion-24h p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--texto);
+    }
+
+    .lista-pasos {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .lista-pasos li {
+      margin-bottom: 10px;
+    }
+
+    .lista-pasos strong {
+      color: var(--texto);
+    }
+
+    .pie {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--texto-suave);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde);
+    }
+
+    @media (max-width: 600px) {
+      .contenedor {
+        padding: 16px 12px 36px;
+      }
+
+      .tarjeta {
+        padding: 18px 15px;
+      }
+
+      .fila-dos,
+      .opciones-botones.tres,
+      .lista-macros {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-macro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 12px 14px;
+      }
+
+      .macro-nombre {
+        margin-bottom: 0;
+      }
+
+      .macro-bloque-valores {
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="cabecera">
+      <nav aria-label="Navegación del blog"><a class="volver-blog" href="../">&larr; Volver a Mundo Keto</a></nav>
+      <span class="etiqueta-marca">Mundo Keto · Herramienta orientativa gratuita</span>
+      <h1>Calculadora de macros keto: tu reparto orientativo en un minuto</h1>
+      <p class="introduccion">
+        Cuando empecé con la cetogénica, lo que más me liaba era saber cuánta proteína, cuánta grasa y cuántos hidratos poner en el plato. Esta calculadora te da un reparto orientativo con una fórmula estándar (Mifflin-St Jeor), para que entiendas los números de dónde salen. Es una herramienta para aprender, no una dieta: tú eres quien mejor conoce tu cuerpo, y tu médico, quien mejor puede orientarte.
+      </p>
+    </header>
+
+    <section class="aviso-medico" aria-label="Aviso médico importante" id="aviso-medico-superior">
+      <strong>Aviso médico importante</strong>
+      Si tienes diabetes, tomas medicación, tienes problemas de riñón, estás embarazada o dando el pecho, o has tenido problemas con la comida, consulta antes con tu médico. No es para menores.
+    </section>
+
+    <section class="aviso-privacidad" aria-label="Aviso de privacidad">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <div>
+        Todo el cálculo se hace en tu propio navegador. No guardamos ni enviamos tus datos a ningún servidor, no hay registro y no te pedimos correo electrónico. Al cerrar la página, los datos desaparecen.
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Tus datos orientativos</h2>
+
+      <form id="formulario-macros" novalidate>
+        <div class="campo">
+          <fieldset>
+            <legend class="etiqueta-campo">1. Sexo biológico</legend>
+            <div class="opciones-botones">
+              <div class="opcion-radio">
+                <input type="radio" id="sexo-hombre" name="sexo" value="hombre">
+                <label for="sexo-hombre">Hombre</label>
+              </div>
+              <div class="opcion-radio">
+                <input type="radio" id="sexo-mujer" name="sexo" value="mujer">
+                <label for="sexo-mujer">Mujer</label>
+              </div>
+            </div>
+            <span class="ayuda">Solo se usa para la fórmula estándar del gasto en reposo.</span>
+            <span class="mensaje-error" id="error-sexo" role="alert">Elige una opción para poder hacer el cálculo.</span>
+          </fieldset>
+        </div>
+
+        <div class="campo">
+          <label class="etiqueta-campo" for="edad">2. Edad (años)</label>
+          <input type="number" id="edad" name="edad" inputmode="numeric" min="1" max="110" step="1" placeholder="Por ejemplo, 44" autocomplete="off">
+          <span class="ayuda">Escribe tu edad en años cumplidos.</span>
+          <span class="mensaje-error" id="error-edad" role="alert">Escribe una edad válida en números.</span>
+        </div>
+
+        <div class="fila-dos">
+          <div class="campo">
+            <label class="etiqueta-campo" for="peso">3. Peso (kg)</label>
+            <input type="number" id="peso" name="peso" inputmode="decimal" min="25" max="300" step="0.1" placeholder="Por ejemplo, 78" autocomplete="off">
+            <span class="ayuda">Tu peso actual en kilos, por ejemplo 78.</span>
+            <span class="mensaje-error" id="error-peso" role="alert">Escribe tu peso en kilos con números.</span>
+          </div>
+
+          <div class="campo">
+            <label class="etiqueta-campo" for="altura">4. Altura (cm)</label>
+            <input type="number" id="altura" name="altura" inputmode="numeric" min="100" max="250" step="1" placeholder="Por ejemplo, 175" autocomplete="off">
+            <span class="ayuda">Tu altura en centímetros, por ejemplo 175.</span>
+            <span class="mensaje-error" id="error-altura" role="alert">Escribe tu altura en centímetros con números.</span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="etiqueta-campo" for="actividad">5. Actividad diaria</label>
+          <select id="actividad" name="actividad">
+            <option value="">Elige tu actividad diaria…</option>
+            <option value="1.2">Sedentario (casi todo el día sentado) · ×1,2</option>
+            <option value="1.3">Conductor con poca caminata · ×1,3</option>
+            <option value="1.375">Actividad ligera (caminas o te mueves un poco cada día) · ×1,375</option>
+            <option value="1.55">Actividad moderada (ejercicio 3–5 días por semana) · ×1,55</option>
+            <option value="1.725">Actividad alta (ejercicio intenso casi a diario) · ×1,725</option>
+          </select>
+          <span class="ayuda">Elige la que más se parezca a tu semana normal, sin apurar.</span>
+          <span class="mensaje-error" id="error-actividad" role="alert">Elige tu nivel de actividad.</span>
+        </div>
+
+        <div class="campo">
+          <fieldset>
+            <legend class="etiqueta-campo">6. Objetivo orientativo</legend>
+            <div class="opciones-botones tres">
+              <div class="opcion-radio">
+                <input type="radio" id="obj-mantener" name="objetivo" value="mantener">
+                <label for="obj-mantener">Mantener</label>
+              </div>
+              <div class="opcion-radio">
+                <input type="radio" id="obj-bajar" name="objetivo" value="bajar">
+                <label for="obj-bajar">Bajar grasa poco a poco</label>
+              </div>
+              <div class="opcion-radio">
+                <input type="radio" id="obj-ganar" name="objetivo" value="ganar">
+                <label for="obj-ganar">Ganar masa</label>
+              </div>
+            </div>
+            <span class="ayuda">Solo cambia el cálculo de calorías de forma orientativa. No es una promesa de resultados.</span>
+            <span class="mensaje-error" id="error-objetivo" role="alert">Elige un objetivo.</span>
+          </fieldset>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="submit" class="boton-principal" id="btn-calcular">Calcular mi reparto orientativo</button>
+          <button type="button" class="boton-secundario" id="btn-limpiar">Limpiar datos</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="bloqueo-menores" id="bloqueo-menores" role="alert" aria-live="assertive">
+      <strong>No es para menores.</strong>
+      Esta calculadora solo da resultados a personas de 18 años o más. Si tienes dudas sobre tu alimentación, habla con tu familia y con tu médico.
+    </section>
+
+    <section class="tarjeta resultado-seccion" id="seccion-resultado" aria-live="polite" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Tu reparto orientativo</h2>
+
+      <div class="calorias-destacado">
+        <div class="calorias-etiqueta">Calorías orientativas del día</div>
+        <div class="calorias-valor" id="res-calorias">0 kcal</div>
+        <div class="calorias-detalle" id="res-calorias-detalle"></div>
+      </div>
+
+      <div class="nota-ajuste" id="nota-suelo"></div>
+      <div class="nota-ajuste" id="nota-tope-grasa"></div>
+
+      <div class="lista-macros">
+        <div class="tarjeta-macro">
+          <div class="macro-nombre"><span class="punto-color color-grasa"></span>Grasa</div>
+          <div class="macro-bloque-valores">
+            <div class="macro-gramos" id="res-grasa">0 g</div>
+            <div class="macro-sub" id="res-grasa-sub">aproximadamente</div>
+          </div>
+        </div>
+
+        <div class="tarjeta-macro">
+          <div class="macro-nombre"><span class="punto-color color-proteina"></span>Proteína</div>
+          <div class="macro-bloque-valores">
+            <div class="macro-gramos" id="res-proteina">0 g</div>
+            <div class="macro-sub" id="res-proteina-rango">rango orientativo</div>
+          </div>
+        </div>
+
+        <div class="tarjeta-macro">
+          <div class="macro-nombre"><span class="punto-color color-hidratos"></span>Hidratos netos</div>
+          <div class="macro-bloque-valores">
+            <div class="macro-gramos" id="res-hidratos">20–25 g</div>
+            <div class="macro-sub" id="res-hidratos-sub">referencia: 25 g</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloque-barras" aria-label="Reparto visual de calorías por macronutriente">
+        <div class="titulo-barras">Proporción orientativa de calorías</div>
+        <div class="barra-apilada" role="img" id="barra-apilada" aria-label="Barra proporcional de grasas, proteínas e hidratos netos">
+          <div class="segmento-barra color-grasa" id="seg-grasa" style="width: 0%"></div>
+          <div class="segmento-barra color-proteina" id="seg-proteina" style="width: 0%"></div>
+          <div class="segmento-barra color-hidratos" id="seg-hidratos" style="width: 0%"></div>
+        </div>
+
+        <div class="fila-barra">
+          <div class="fila-barra-cabecera">
+            <span><span class="punto-color color-grasa"></span>Grasa</span>
+            <span id="txt-barra-grasa">0 g (0 %)</span>
+          </div>
+          <div class="pista-barra">
+            <div class="relleno-barra color-grasa" id="barra-grasa" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="fila-barra">
+          <div class="fila-barra-cabecera">
+            <span><span class="punto-color color-proteina"></span>Proteína</span>
+            <span id="txt-barra-proteina">0 g (0 %)</span>
+          </div>
+          <div class="pista-barra">
+            <div class="relleno-barra color-proteina" id="barra-proteina" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="fila-barra">
+          <div class="fila-barra-cabecera">
+            <span><span class="punto-color color-hidratos"></span>Hidratos netos</span>
+            <span id="txt-barra-hidratos">25 g (0 %)</span>
+          </div>
+          <div class="pista-barra">
+            <div class="relleno-barra color-hidratos" id="barra-hidratos" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="frase-educativa">
+        Es una estimación educativa y orientativa, no una pauta médica ni nutricional personalizada.
+      </p>
+
+      <p class="que-significa">
+        <strong>Qué significa:</strong> son números de partida para entender cómo se reparte un plato cetogénico, no un objetivo que tengas que clavar. Cada cuerpo responde distinto, y el día que no cuadre, no pasa nada: se aprende y se sigue. No es un diagnóstico ni una dieta médica.
+      </p>
+
+      <div class="aviso-medico" aria-label="Aviso médico importante debajo del resultado" id="aviso-medico-inferior">
+        <strong>Aviso médico importante</strong>
+        Si tienes diabetes, tomas medicación, tienes problemas de riñón, estás embarazada o dando el pecho, o has tenido problemas con la comida, consulta antes con tu médico. No es para menores.
+      </div>
+
+      <div class="accion-24h">
+        <strong>Una sola acción en 24 horas</strong>
+        <p>Mañana apunta lo que comes en un solo día y compáralo con tu resultado, sin juzgarte. Solo para mirar.</p>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-como-calcula">
+      <h2 id="titulo-como-calcula">Cómo se calcula (explicado en llano)</h2>
+      <ol class="lista-pasos">
+        <li><strong>Gasto en reposo (Mifflin-St Jeor):</strong> hombre = 10 × peso + 6,25 × altura − 5 × edad + 5; mujer = 10 × peso + 6,25 × altura − 5 × edad − 161.</li>
+        <li><strong>Gasto del día:</strong> gasto en reposo × factor de actividad.</li>
+        <li><strong>Objetivo:</strong> mantener = igual; bajar grasa poco a poco = un 15 % menos; ganar masa = un 10 % más. Son ajustes orientativos y la calculadora aplica un suelo prudente (1.200 kcal en mujer y 1.500 kcal en hombre) para no bajar de una cantidad razonable.</li>
+        <li><strong>Reparto keto orientativo:</strong> hidratos netos de 20 a 25 g al día; proteína de 1,2 a 1,6 g por cada kilo de peso; el resto de calorías, en grasa. (1 g de grasa = 9 kcal; 1 g de proteína o de hidratos = 4 kcal.)</li>
+      </ol>
+    </section>
+
+    <footer class="pie">
+      Mundo Keto · Borrador local de herramienta educativa gratuita · Sin registro ni almacenamiento de datos.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var formulario = document.getElementById("formulario-macros");
+      var btnLimpiar = document.getElementById("btn-limpiar");
+      var bloqueoMenores = document.getElementById("bloqueo-menores");
+      var seccionResultado = document.getElementById("seccion-resultado");
+
+      var camposTexto = {
+        edad: document.getElementById("edad"),
+        peso: document.getElementById("peso"),
+        altura: document.getElementById("altura"),
+        actividad: document.getElementById("actividad")
+      };
+
+      var errores = {
+        sexo: document.getElementById("error-sexo"),
+        edad: document.getElementById("error-edad"),
+        peso: document.getElementById("error-peso"),
+        altura: document.getElementById("error-altura"),
+        actividad: document.getElementById("error-actividad"),
+        objetivo: document.getElementById("error-objetivo")
+      };
+
+      var FACTOR_PROTEINA_POR_ACTIVIDAD = {
+        "1.2": 1.2,
+        "1.3": 1.3,
+        "1.375": 1.35,
+        "1.55": 1.5,
+        "1.725": 1.6
+      };
+
+      var FACTOR_OBJETIVO = {
+        mantener: 1.0,
+        bajar: 0.85,
+        ganar: 1.10
+      };
+
+      var SUELO_CALORICO = {
+        mujer: 1200,
+        hombre: 1500
+      };
+
+      function formatearNumero(n) {
+        return Math.round(n).toLocaleString("es-ES");
+      }
+
+      function limpiarErrores() {
+        Object.keys(errores).forEach(function (clave) {
+          errores[clave].classList.remove("visible");
+        });
+        Object.keys(camposTexto).forEach(function (clave) {
+          camposTexto[clave].classList.remove("invalido");
+        });
+        bloqueoMenores.classList.remove("visible");
+      }
+
+      function ocultarResultado() {
+        seccionResultado.classList.remove("visible");
+      }
+
+      function leerRadio(nombre) {
+        var seleccionado = formulario.querySelector('input[name="' + nombre + '"]:checked');
+        return seleccionado ? seleccionado.value : "";
+      }
+
+      function calcularMacros(datos) {
+        var basal = datos.sexo === "hombre"
+          ? (10 * datos.peso) + (6.25 * datos.altura) - (5 * datos.edad) + 5
+          : (10 * datos.peso) + (6.25 * datos.altura) - (5 * datos.edad) - 161;
+
+        var gastoDia = basal * datos.actividad;
+        var caloriasDirectas = gastoDia * FACTOR_OBJETIVO[datos.objetivo];
+        var sueloMinimo = SUELO_CALORICO[datos.sexo];
+
+        var sueloAplicado = false;
+        var caloriasFinales = Math.round(caloriasDirectas);
+        if (caloriasFinales < sueloMinimo) {
+          caloriasFinales = sueloMinimo;
+          sueloAplicado = true;
+        }
+
+        var hidratosG = 25;
+        var hidratosKcal = hidratosG * 4;
+
+        var factorProteina = FACTOR_PROTEINA_POR_ACTIVIDAD[String(datos.actividad)] || 1.3;
+        var proteinaMinG = Math.round(datos.peso * 1.2);
+        var proteinaMaxG = Math.round(datos.peso * 1.6);
+        var proteinaRefG = Math.round(datos.peso * factorProteina);
+
+        var maxKcalParaProteina = Math.max(0, caloriasFinales - hidratosKcal);
+        var maxProteinaPosibleG = Math.floor(maxKcalParaProteina / 4);
+
+        var topeGrasaAplicado = false;
+        if (proteinaRefG > maxProteinaPosibleG) {
+          proteinaRefG = maxProteinaPosibleG;
+          topeGrasaAplicado = true;
+        }
+        if (proteinaMaxG > maxProteinaPosibleG) {
+          proteinaMaxG = maxProteinaPosibleG;
+        }
+        if (proteinaMinG > proteinaMaxG) {
+          proteinaMinG = proteinaMaxG;
+        }
+
+        var proteinaKcal = proteinaRefG * 4;
+        var grasaKcal = Math.max(0, caloriasFinales - hidratosKcal - proteinaKcal);
+        var grasaG = Math.round(grasaKcal / 9);
+
+        var totalKcalReparto = grasaKcal + proteinaKcal + hidratosKcal;
+        var pctGrasa = totalKcalReparto > 0 ? Math.round((grasaKcal / totalKcalReparto) * 100) : 0;
+        var pctProteina = totalKcalReparto > 0 ? Math.round((proteinaKcal / totalKcalReparto) * 100) : 0;
+        var pctHidratos = Math.max(0, 100 - pctGrasa - pctProteina);
+
+        return {
+          basal: Math.round(basal),
+          gastoDia: Math.round(gastoDia),
+          caloriasFinales: caloriasFinales,
+          sueloMinimo: sueloMinimo,
+          sueloAplicado: sueloAplicado,
+          topeGrasaAplicado: topeGrasaAplicado,
+          hidratosG: hidratosG,
+          proteinaRefG: proteinaRefG,
+          proteinaMinG: proteinaMinG,
+          proteinaMaxG: proteinaMaxG,
+          grasaG: grasaG,
+          pctGrasa: pctGrasa,
+          pctProteina: pctProteina,
+          pctHidratos: pctHidratos
+        };
+      }
+
+      function mostrarResultado(r) {
+        document.getElementById("res-calorias").textContent = formatearNumero(r.caloriasFinales) + " kcal";
+        document.getElementById("res-calorias-detalle").textContent =
+          "Gasto en reposo estimado: " + formatearNumero(r.basal) + " kcal · Gasto diario estimado: " + formatearNumero(r.gastoDia) + " kcal";
+
+        var notaSuelo = document.getElementById("nota-suelo");
+        if (r.sueloAplicado) {
+          notaSuelo.textContent =
+            "Se ha aplicado un suelo calórico orientativo prudente (" + formatearNumero(r.sueloMinimo) +
+            " kcal) porque el cálculo directo quedaba por debajo. Si necesitas ajustar tu alimentación, consulta con un médico o dietista-nutricionista.";
+          notaSuelo.classList.add("visible");
+        } else {
+          notaSuelo.textContent = "";
+          notaSuelo.classList.remove("visible");
+        }
+
+        var notaTope = document.getElementById("nota-tope-grasa");
+        if (r.topeGrasaAplicado) {
+          notaTope.textContent =
+            "Por los valores introducidos, el reparto orientativo de proteína se ha ajustado automáticamente para evitar resultados incoherentes (grasas por debajo de cero). Conviene consultar con un médico o dietista-nutricionista.";
+          notaTope.classList.add("visible");
+        } else {
+          notaTope.textContent = "";
+          notaTope.classList.remove("visible");
+        }
+
+        document.getElementById("res-grasa").textContent = formatearNumero(r.grasaG) + " g";
+        document.getElementById("res-grasa-sub").textContent = "aproximadamente (" + r.pctGrasa + " %)";
+
+        document.getElementById("res-proteina").textContent = formatearNumero(r.proteinaRefG) + " g";
+        document.getElementById("res-proteina-rango").textContent =
+          "rango " + formatearNumero(r.proteinaMinG) + "–" + formatearNumero(r.proteinaMaxG) + " g (" + r.pctProteina + " %)";
+
+        document.getElementById("res-hidratos").textContent = "20–25 g";
+        document.getElementById("res-hidratos-sub").textContent = "cálculo con 25 g (" + r.pctHidratos + " %)";
+
+        document.getElementById("seg-grasa").style.width = r.pctGrasa + "%";
+        document.getElementById("seg-proteina").style.width = r.pctProteina + "%";
+        document.getElementById("seg-hidratos").style.width = r.pctHidratos + "%";
+
+        document.getElementById("barra-grasa").style.width = r.pctGrasa + "%";
+        document.getElementById("barra-proteina").style.width = r.pctProteina + "%";
+        document.getElementById("barra-hidratos").style.width = r.pctHidratos + "%";
+
+        document.getElementById("txt-barra-grasa").textContent = formatearNumero(r.grasaG) + " g (" + r.pctGrasa + " %)";
+        document.getElementById("txt-barra-proteina").textContent = formatearNumero(r.proteinaRefG) + " g (" + r.pctProteina + " %)";
+        document.getElementById("txt-barra-hidratos").textContent = r.hidratosG + " g (" + r.pctHidratos + " %)";
+
+        seccionResultado.classList.add("visible");
+      }
+
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        limpiarErrores();
+
+        var sexo = leerRadio("sexo");
+        var edadRaw = camposTexto.edad.value.trim();
+        var pesoRaw = camposTexto.peso.value.trim().replace(",", ".");
+        var alturaRaw = camposTexto.altura.value.trim().replace(",", ".");
+        var actividadRaw = camposTexto.actividad.value;
+        var objetivo = leerRadio("objetivo");
+
+        var edad = Number(edadRaw);
+        var peso = Number(pesoRaw);
+        var altura = Number(alturaRaw);
+        var actividad = Number(actividadRaw);
+
+        // Bloqueo prioritario y estricto para menores de 18 años
+        if (edadRaw !== "" && !isNaN(edad) && edad >= 0 && edad < 18) {
+          ocultarResultado();
+          camposTexto.edad.classList.add("invalido");
+          bloqueoMenores.classList.add("visible");
+          bloqueoMenores.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        var hayErrores = false;
+
+        if (!sexo) {
+          errores.sexo.classList.add("visible");
+          hayErrores = true;
+        }
+
+        if (edadRaw === "" || isNaN(edad) || edad < 18 || edad > 110) {
+          errores.edad.classList.add("visible");
+          camposTexto.edad.classList.add("invalido");
+          hayErrores = true;
+        }
+
+        if (pesoRaw === "" || isNaN(peso) || peso < 25 || peso > 300) {
+          errores.peso.classList.add("visible");
+          camposTexto.peso.classList.add("invalido");
+          hayErrores = true;
+        }
+
+        if (alturaRaw === "" || isNaN(altura) || altura < 100 || altura > 250) {
+          errores.altura.classList.add("visible");
+          camposTexto.altura.classList.add("invalido");
+          hayErrores = true;
+        }
+
+        if (!actividadRaw || isNaN(actividad)) {
+          errores.actividad.classList.add("visible");
+          camposTexto.actividad.classList.add("invalido");
+          hayErrores = true;
+        }
+
+        if (!objetivo) {
+          errores.objetivo.classList.add("visible");
+          hayErrores = true;
+        }
+
+        if (hayErrores) {
+          ocultarResultado();
+          return;
+        }
+
+        var resultado = calcularMacros({
+          sexo: sexo,
+          edad: edad,
+          peso: peso,
+          altura: altura,
+          actividad: actividad,
+          objetivo: objetivo
+        });
+
+        mostrarResultado(resultado);
+        seccionResultado.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      btnLimpiar.addEventListener("click", function () {
+        formulario.reset();
+        limpiarErrores();
+        ocultarResultado();
+      });
+    })();
+  </script>
+</body>
+</html>
