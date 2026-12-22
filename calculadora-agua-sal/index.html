@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de agua y sal: tu referencia orientativa del día · Mundo Keto</title>
+  <style>
+    :root {
+      --fondo: #f7f8f5;
+      --superficie: #ffffff;
+      --borde: #dfe5dc;
+      --texto: #1e2a22;
+      --texto-suave: #4f5e54;
+      --verde: #1f5c3a;
+      --verde-oscuro: #16442a;
+      --verde-suave: #eef5f0;
+      --verde-borde: #c7dfd0;
+      --aviso-fondo: #fff8eb;
+      --aviso-borde: #c98218;
+      --aviso-texto: #4a3008;
+      --sal-fondo: #fdf2f0;
+      --sal-borde: #b83b2a;
+      --sal-texto: #6b1d13;
+      --error-fondo: #fdf2f0;
+      --error-borde: #b83b2a;
+      --error-texto: #6b1d13;
+      --agua: #2a6f8f;
+      --agua-suave: #edf5f8;
+      --agua-borde: #bedae6;
+      --radio: 14px;
+      --sombra: 0 4px 18px rgba(24, 46, 32, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .contenedor {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .cabecera {
+      margin-bottom: 20px;
+    }
+
+    .etiqueta-marca {
+      display: inline-block;
+      background-color: var(--verde-suave);
+      color: var(--verde);
+      border: 1px solid var(--verde-borde);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 4vw, 2.05rem);
+      line-height: 1.2;
+      color: var(--texto);
+      font-weight: 800;
+    }
+
+    .introduccion {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--texto-suave);
+    }
+
+    .aviso-medico {
+      background-color: var(--aviso-fondo);
+      border: 1px solid #efd6a7;
+      border-left: 5px solid var(--aviso-borde);
+      border-radius: var(--radio);
+      padding: 14px 16px;
+      margin: 18px 0 14px;
+      color: var(--aviso-texto);
+      font-size: 0.96rem;
+    }
+
+    .aviso-medico strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      color: var(--aviso-texto);
+    }
+
+    .aviso-sal {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background-color: var(--sal-fondo);
+      border: 1.5px solid #e7b5ae;
+      border-left: 6px solid var(--sal-borde);
+      border-radius: var(--radio);
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      color: var(--sal-texto);
+      font-size: 0.97rem;
+      line-height: 1.5;
+    }
+
+    .aviso-sal svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--sal-borde);
+    }
+
+    .aviso-sal strong {
+      color: var(--sal-texto);
+    }
+
+    .aviso-privacidad {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--verde-suave);
+      border: 1px solid var(--verde-borde);
+      border-radius: var(--radio);
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: var(--texto);
+    }
+
+    .aviso-privacidad svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--verde);
+    }
+
+    .tarjeta {
+      background-color: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 22px 20px;
+      margin-bottom: 22px;
+    }
+
+    .tarjeta h2 {
+      margin: 0 0 16px;
+      font-size: 1.28rem;
+      color: var(--texto);
+      line-height: 1.3;
+    }
+
+    .campo {
+      margin-bottom: 18px;
+    }
+
+    .fila-dos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label.etiqueta-campo,
+    legend.etiqueta-campo {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--texto);
+      margin-bottom: 6px;
+      padding: 0;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ayuda {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      margin-top: 5px;
+    }
+
+    .mensaje-error {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--error-texto);
+    }
+
+    .mensaje-error.visible {
+      display: block;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--texto);
+      background-color: #ffffff;
+      border: 1.5px solid #c7d1c3;
+      border-radius: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--verde);
+      box-shadow: 0 0 0 3px rgba(31, 92, 58, 0.16);
+    }
+
+    input.invalido {
+      border-color: var(--error-borde);
+      background-color: #fffafa;
+    }
+
+    .opciones-lista {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opcion-radio {
+      position: relative;
+    }
+
+    .opcion-radio input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .opcion-radio label {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 54px;
+      padding: 11px 14px;
+      border: 1.5px solid #c7d1c3;
+      border-radius: 10px;
+      background-color: #ffffff;
+      color: var(--texto);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .opcion-titulo {
+      font-weight: 700;
+      font-size: 0.97rem;
+      line-height: 1.3;
+    }
+
+    .opcion-detalle {
+      font-size: 0.87rem;
+      color: var(--texto-suave);
+      margin-top: 2px;
+    }
+
+    .opcion-radio input[type="radio"]:checked + label {
+      background-color: var(--verde);
+      border-color: var(--verde);
+      color: #ffffff;
+    }
+
+    .opcion-radio input[type="radio"]:checked + label .opcion-detalle {
+      color: #e4f0e8;
+    }
+
+    .opcion-radio input[type="radio"]:focus-visible + label {
+      box-shadow: 0 0 0 3px rgba(31, 92, 58, 0.28);
+    }
+
+    .bloque-casilla {
+      background-color: #f9faf8;
+      border: 1.5px solid #cfd9cb;
+      border-radius: 12px;
+      padding: 14px 15px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .bloque-casilla.invalido {
+      border-color: var(--error-borde);
+      background-color: #fffafa;
+    }
+
+    .etiqueta-casilla {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--texto);
+      line-height: 1.45;
+    }
+
+    .etiqueta-casilla input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--verde);
+      cursor: pointer;
+    }
+
+    .acciones-formulario {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .boton-principal {
+      flex: 1 1 240px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--verde);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .boton-principal:hover {
+      background-color: var(--verde-oscuro);
+    }
+
+    .boton-secundario {
+      flex: 0 1 auto;
+      min-height: 52px;
+      padding: 12px 18px;
+      border: 1.5px solid #c7d1c3;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .boton-secundario:hover {
+      background-color: #f3f6f1;
+    }
+
+    .bloqueo-menores {
+      display: none;
+      background-color: var(--error-fondo);
+      border: 1px solid #ecc4be;
+      border-left: 5px solid var(--error-borde);
+      border-radius: var(--radio);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      color: var(--error-texto);
+      font-size: 1rem;
+    }
+
+    .bloqueo-menores.visible {
+      display: block;
+    }
+
+    .bloqueo-menores strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .resultado-seccion {
+      display: none;
+    }
+
+    .resultado-seccion.visible {
+      display: block;
+    }
+
+    .cuadricula-resultados {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .caja-resultado {
+      border-radius: 12px;
+      padding: 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .caja-agua {
+      background-color: var(--agua-suave);
+      border: 1px solid var(--agua-borde);
+    }
+
+    .caja-sal {
+      background-color: var(--verde-suave);
+      border: 1px solid var(--verde-borde);
+    }
+
+    .resultado-etiqueta {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      margin-bottom: 6px;
+    }
+
+    .resultado-valor {
+      font-size: clamp(1.38rem, 3.6vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .caja-agua .resultado-valor {
+      color: var(--agua);
+    }
+
+    .caja-sal .resultado-valor {
+      color: var(--verde);
+    }
+
+    .resultado-sub {
+      font-size: 0.9rem;
+      color: var(--texto);
+      line-height: 1.4;
+    }
+
+    .nota-ajuste {
+      display: none;
+      background-color: #f4f7f2;
+      border: 1px solid #cfd9cb;
+      border-left: 4px solid var(--verde);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+      color: var(--texto);
+    }
+
+    .nota-ajuste.visible {
+      display: block;
+    }
+
+    .frase-educativa {
+      font-weight: 700;
+      color: var(--texto);
+      background-color: #f4f7f2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.96rem;
+    }
+
+    .que-significa {
+      margin: 0 0 16px;
+      font-size: 0.97rem;
+      color: var(--texto-suave);
+    }
+
+    .que-significa strong {
+      color: var(--texto);
+    }
+
+    .accion-24h {
+      background-color: var(--verde-suave);
+      border: 1px solid var(--verde-borde);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-top: 16px;
+    }
+
+    .accion-24h strong {
+      display: block;
+      color: var(--verde);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .accion-24h p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--texto);
+    }
+
+    .lista-pasos {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .lista-pasos li {
+      margin-bottom: 10px;
+    }
+
+    .lista-pasos strong {
+      color: var(--texto);
+    }
+
+    .pie {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--texto-suave);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde);
+    }
+
+    @media (max-width: 600px) {
+      .contenedor {
+        padding: 16px 12px 36px;
+      }
+
+      .tarjeta {
+        padding: 18px 15px;
+      }
+
+      .fila-dos,
+      .cuadricula-resultados {
+        grid-template-columns: 1fr;
+      }
+
+      .acciones-formulario {
+        flex-direction: column;
+      }
+
+      .boton-principal,
+      .boton-secundario {
+        width: 100%;
+        flex: none;
+      }
+    }
+    .volver-blog {
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .volver-blog a {
+      color: var(--verde-primario);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .volver-blog a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <nav class="volver-blog" aria-label="Volver al blog"><a href="../">&larr; Volver a Mundo Keto</a></nav>
+    <header class="cabecera">
+      <span class="etiqueta-marca">Mundo Keto · Herramienta orientativa gratuita</span>
+      <h1>Calculadora de agua y sal: tu referencia orientativa del día</h1>
+      <p class="introduccion">
+        Al empezar con la cetogénica, hubo días en que me notaba flojo, con dolor de cabeza y sin ganas, y no entendía por qué. Muchas veces era algo tan simple como beber poco o no repartir bien el agua durante la jornada. Esta calculadora te da una referencia orientativa de agua y de sal común para el día, con números sencillos y explicados, para que entiendas de dónde salen. Es para aprender, no una pauta: tú conoces tu cuerpo, y tu médico es quien mejor puede orientarte.
+      </p>
+    </header>
+
+    <section class="aviso-medico" aria-label="Aviso médico importante" id="aviso-medico-superior">
+      <strong>Aviso médico importante</strong>
+      Si tienes diabetes, tomas medicación, tienes problemas de riñón, estás embarazada o dando el pecho, o has tenido problemas con la comida, consulta antes con tu médico. No es para menores.
+    </section>
+
+    <section class="aviso-sal" aria-label="Advertencia sobre la sal" id="aviso-sal-superior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div>
+        <strong>IMPORTANTE:</strong> si tienes hipertensión (tensión alta), problemas cardíacos o renales, o sigues una dieta baja en sodio, no aumentes la sal por tu cuenta y consulta siempre antes con tu médico.
+      </div>
+    </section>
+
+    <section class="aviso-privacidad" aria-label="Aviso de privacidad">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <div>
+        Todo el cálculo se hace en tu propio navegador, en tu dispositivo. No guardamos, no registramos y no enviamos tus datos a ningún servidor ni a nadie. No hay registro ni te pedimos correo electrónico. Al cerrar la página, los datos desaparecen.
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Tus datos orientativos</h2>
+
+      <form id="formulario-agua-sal" novalidate>
+        <div class="fila-dos">
+          <div class="campo">
+            <label class="etiqueta-campo" for="edad">1. Edad (años)</label>
+            <input type="number" id="edad" name="edad" inputmode="numeric" min="1" max="100" step="1" placeholder="Por ejemplo, 44" autocomplete="off">
+            <span class="ayuda">Escribe tu edad en años cumplidos.</span>
+            <span class="mensaje-error" id="error-edad" role="alert">Escribe tu edad en números, por ejemplo 45.</span>
+          </div>
+
+          <div class="campo">
+            <label class="etiqueta-campo" for="peso">2. Peso (kg)</label>
+            <input type="number" id="peso" name="peso" inputmode="decimal" min="40" max="200" step="0.1" placeholder="Por ejemplo, 78" autocomplete="off">
+            <span class="ayuda">Tu peso actual en kilos, por ejemplo 78.</span>
+            <span class="mensaje-error" id="error-peso" role="alert">Escribe tu peso en kilos para poder calcular.</span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <fieldset>
+            <legend class="etiqueta-campo">3. Calor, sudoración o actividad del día</legend>
+            <div class="opciones-lista">
+              <div class="opcion-radio">
+                <input type="radio" id="nivel-normal" name="actividad" value="0">
+                <label for="nivel-normal">
+                  <span class="opcion-titulo">Jornada normal en cabina</span>
+                  <span class="opcion-detalle">Poco calor, poco movimiento</span>
+                </label>
+              </div>
+              <div class="opcion-radio">
+                <input type="radio" id="nivel-moderado" name="actividad" value="0.5">
+                <label for="nivel-moderado">
+                  <span class="opcion-titulo">Calor moderado o caminata</span>
+                  <span class="opcion-detalle">Descargas, paseos, días templados</span>
+                </label>
+              </div>
+              <div class="opcion-radio">
+                <input type="radio" id="nivel-alto" name="actividad" value="1">
+                <label for="nivel-alto">
+                  <span class="opcion-titulo">Mucho calor o esfuerzo físico</span>
+                  <span class="opcion-detalle">Verano fuerte, carga y descarga, sudas bastante</span>
+                </label>
+              </div>
+            </div>
+            <span class="ayuda">Elige la que más se parezca a tu día de hoy.</span>
+            <span class="mensaje-error" id="error-actividad" role="alert">Elige cómo es tu día para poder calcular.</span>
+          </fieldset>
+        </div>
+
+        <div class="campo">
+          <div class="bloque-casilla" id="bloque-casilla">
+            <label class="etiqueta-casilla" for="casilla-control">
+              <input type="checkbox" id="casilla-control" name="casilla-control">
+              <span>Entiendo que el resultado es solo orientativo y educativo. Si tengo hipertensión, problemas cardíacos o renales, o sigo una dieta baja en sodio, no aumentaré la sal por mi cuenta sin consultar antes con mi médico.</span>
+            </label>
+          </div>
+          <span class="mensaje-error" id="error-casilla" role="alert">Antes de ver tu resultado, marca la casilla para confirmar que lo has leído.</span>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="submit" class="boton-principal" id="btn-calcular">Calcular mi referencia del día</button>
+          <button type="button" class="boton-secundario" id="btn-limpiar">Borrar y empezar de nuevo</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="bloqueo-menores" id="bloqueo-menores" role="alert" aria-live="assertive">
+      <strong>No es para menores.</strong>
+      Esta calculadora solo da resultados a personas de 18 años o más. Si tienes dudas sobre lo que bebes o comes, habla con tu familia y con tu médico.
+    </section>
+
+    <section class="tarjeta resultado-seccion" id="seccion-resultado" aria-live="polite" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Tu referencia orientativa de hoy</h2>
+
+      <div class="cuadricula-resultados">
+        <div class="caja-resultado caja-agua">
+          <div class="resultado-etiqueta">Agua orientativa al día</div>
+          <div class="resultado-valor" id="res-agua-litros">de 0 a 0 litros</div>
+          <div class="resultado-sub" id="res-agua-vasos">unos 0 a 0 vasos de 250 ml</div>
+        </div>
+
+        <div class="caja-resultado caja-sal">
+          <div class="resultado-etiqueta">Sal común orientativa</div>
+          <div class="resultado-valor">de 5 a 6 gramos al día</div>
+          <div class="resultado-sub">En total (unos 2 a 2,4 g de sodio), contando la que ya lleva la comida.</div>
+        </div>
+      </div>
+
+      <div class="nota-ajuste" id="nota-tope-agua"></div>
+
+      <div class="frase-educativa">
+        Es una referencia meramente orientativa y educativa. No es un diagnóstico ni una dieta o pauta médica.
+      </div>
+
+      <p class="que-significa">
+        <strong>Qué significa:</strong> no hace falta beberlo todo de golpe; repártelo a sorbos durante el día. Las infusiones, los caldos y el agua de los propios alimentos también suman. Si un día no llegas, no pasa nada: se aprende y se sigue.
+      </p>
+
+      <div class="aviso-sal" id="aviso-sal-inferior">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div>
+          <strong>IMPORTANTE:</strong> si tienes hipertensión (tensión alta), problemas cardíacos o renales, o sigues una dieta baja en sodio, no aumentes la sal por tu cuenta y consulta siempre antes con tu médico.
+        </div>
+      </div>
+
+      <div class="aviso-medico" id="aviso-medico-inferior">
+        <strong>Aviso médico importante</strong>
+        Si tienes diabetes, tomas medicación, tienes problemas de riñón, estás embarazada o dando el pecho, o has tenido problemas con la comida, consulta antes con tu médico. No es para menores.
+      </div>
+
+      <div class="accion-24h">
+        <strong>Una sola acción en 24 horas</strong>
+        <p>Tú eres de los que se cuidan también en ruta. Hoy, sin agobios: deja una botella grande de agua a mano en la cabina o en casa y ve dando sorbos a lo largo del día. Solo eso.</p>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Cómo se calcula (explicado en llano)</h2>
+      <ul class="lista-pasos">
+        <li><strong>Agua base:</strong> se toman entre 30 y 35 ml de agua por cada kilo de peso actual. Por ejemplo, para 78 kg la base orientativa va de 2,3 a 2,7 litros.</li>
+        <li><strong>Ajuste suave según el día:</strong> jornada normal en cabina (+0 litros), calor moderado o caminata (+0,5 litros) y mucho calor o esfuerzo físico (+1 litro).</li>
+        <li><strong>Tope superior prudente:</strong> por precaución, esta herramienta nunca muestra más de 4,5 litros al día. La equivalencia en vasos se calcula dividiendo los litros entre 0,25 (vasos de 250 ml).</li>
+        <li><strong>Sal común orientativa:</strong> es una referencia educativa fija que no depende del peso: de 5 a 6 gramos de sal común de cocina al día en total (unos 2 a 2,4 g de sodio, ya que 1 g de sal aporta unos 0,4 g de sodio), contando la que ya trae la comida normal (embutidos, quesos, conservas, caldos o pan si lo tomas). No se trata de añadir sal a puñados, sino de saber cuánta llevas.</li>
+        <li><strong>Sin complementos ni pautas médicas:</strong> esta herramienta no recomienda pastillas, polvos, complementos ni sustituye la valoración de un profesional sanitario.</li>
+      </ul>
+    </section>
+
+    <footer class="pie">
+      Mundo Keto · Calculadora orientativa gratuita · Borrador local
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TOPE_AGUA_LITROS = 4.5;
+
+      var formulario = document.getElementById("formulario-agua-sal");
+      var inputEdad = document.getElementById("edad");
+      var inputPeso = document.getElementById("peso");
+      var casillaControl = document.getElementById("casilla-control");
+      var bloqueCasilla = document.getElementById("bloque-casilla");
+      var btnLimpiar = document.getElementById("btn-limpiar");
+
+      var errorEdad = document.getElementById("error-edad");
+      var errorPeso = document.getElementById("error-peso");
+      var errorActividad = document.getElementById("error-actividad");
+      var errorCasilla = document.getElementById("error-casilla");
+
+      var bloqueoMenores = document.getElementById("bloqueo-menores");
+      var seccionResultado = document.getElementById("seccion-resultado");
+      var resAguaLitros = document.getElementById("res-agua-litros");
+      var resAguaVasos = document.getElementById("res-agua-vasos");
+      var notaTopeAgua = document.getElementById("nota-tope-agua");
+
+      function formatearDecimal(valor) {
+        return valor.toFixed(1).replace(".", ",");
+      }
+
+      function mostrarError(elementoError, campo, mensaje) {
+        if (mensaje) {
+          elementoError.textContent = mensaje;
+        }
+        elementoError.classList.add("visible");
+        if (campo) {
+          campo.classList.add("invalido");
+        }
+      }
+
+      function ocultarError(elementoError, campo) {
+        elementoError.classList.remove("visible");
+        if (campo) {
+          campo.classList.remove("invalido");
+        }
+      }
+
+      function limpiarErrores() {
+        ocultarError(errorEdad, inputEdad);
+        ocultarError(errorPeso, inputPeso);
+        ocultarError(errorActividad, null);
+        ocultarError(errorCasilla, bloqueCasilla);
+        bloqueoMenores.classList.remove("visible");
+      }
+
+      function obtenerActividadSeleccionada() {
+        var seleccionado = formulario.querySelector('input[name="actividad"]:checked');
+        return seleccionado ? parseFloat(seleccionado.value) : null;
+      }
+
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        limpiarErrores();
+
+        var valido = true;
+
+        var textoEdad = inputEdad.value.trim();
+        var edad = textoEdad === "" ? NaN : Number(textoEdad);
+
+        if (textoEdad === "" || isNaN(edad) || !isFinite(edad) || Math.floor(edad) !== edad) {
+          mostrarError(errorEdad, inputEdad, "Escribe tu edad en números, por ejemplo 45.");
+          valido = false;
+        } else if (edad < 18) {
+          inputEdad.classList.add("invalido");
+          seccionResultado.classList.remove("visible");
+          bloqueoMenores.classList.add("visible");
+          bloqueoMenores.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        } else if (edad > 100) {
+          mostrarError(errorEdad, inputEdad, "Revisa la edad, parece que hay un error al escribirla.");
+          valido = false;
+        }
+
+        var textoPeso = inputPeso.value.trim().replace(",", ".");
+        var peso = textoPeso === "" ? NaN : Number(textoPeso);
+
+        if (textoPeso === "" || isNaN(peso) || !isFinite(peso)) {
+          mostrarError(errorPeso, inputPeso, "Escribe tu peso en kilos para poder calcular.");
+          valido = false;
+        } else if (peso < 40 || peso > 200) {
+          mostrarError(errorPeso, inputPeso, "Escribe un peso entre 40 y 200 kg.");
+          valido = false;
+        }
+
+        var ajusteActividad = obtenerActividadSeleccionada();
+        if (ajusteActividad === null || isNaN(ajusteActividad)) {
+          mostrarError(errorActividad, null, "Elige cómo es tu día para poder calcular.");
+          valido = false;
+        }
+
+        if (!casillaControl.checked) {
+          mostrarError(
+            errorCasilla,
+            bloqueCasilla,
+            "Antes de ver tu resultado, marca la casilla para confirmar que lo has leído."
+          );
+          valido = false;
+        }
+
+        if (!valido) {
+          seccionResultado.classList.remove("visible");
+          return;
+        }
+
+        var aguaMinBruta = peso * 0.03 + ajusteActividad;
+        var aguaMaxBruta = peso * 0.035 + ajusteActividad;
+        var topeAplicado = aguaMaxBruta > TOPE_AGUA_LITROS;
+
+        var aguaMinFinal = Math.min(aguaMinBruta, TOPE_AGUA_LITROS);
+        var aguaMaxFinal = Math.min(aguaMaxBruta, TOPE_AGUA_LITROS);
+
+        var vasosMin = Math.round(aguaMinFinal / 0.25);
+        var vasosMax = Math.round(aguaMaxFinal / 0.25);
+
+        if (Math.round(aguaMinFinal * 10) >= Math.round(TOPE_AGUA_LITROS * 10)) {
+          resAguaLitros.textContent = "hasta " + formatearDecimal(TOPE_AGUA_LITROS) + " litros";
+          resAguaVasos.textContent = "unos " + vasosMax + " vasos de 250 ml (tope orientativo)";
+        } else {
+          resAguaLitros.textContent =
+            "de " + formatearDecimal(aguaMinFinal) + " a " + formatearDecimal(aguaMaxFinal) + " litros";
+          resAguaVasos.textContent =
+            "unos " + vasosMin + " a " + vasosMax + " vasos de 250 ml";
+        }
+
+        if (topeAplicado) {
+          notaTopeAgua.textContent =
+            "Tope superior prudente aplicado: la cuenta inicial superaba el límite orientativo de esta herramienta, por lo que se ha recortado a un máximo de 4,5 litros al día. Si trabajas con mucho calor o esfuerzo intenso, consulta con tu médico la hidratación más adecuada para ti.";
+          notaTopeAgua.classList.add("visible");
+        } else {
+          notaTopeAgua.textContent = "";
+          notaTopeAgua.classList.remove("visible");
+        }
+
+        seccionResultado.classList.add("visible");
+        seccionResultado.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      btnLimpiar.addEventListener("click", function () {
+        formulario.reset();
+        limpiarErrores();
+        notaTopeAgua.textContent = "";
+        notaTopeAgua.classList.remove("visible");
+        seccionResultado.classList.remove("visible");
+        inputEdad.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
